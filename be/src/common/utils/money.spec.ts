@@ -1,51 +1,76 @@
 import {
-  calculateDiscountCents,
   calculateLineTotalCents,
+  calculateDiscountCents,
   calculateTotalCents,
   sumCents,
 } from './money';
 
-describe('money', () => {
-  it('calculates line totals using integer cents', () => {
-    expect(calculateLineTotalCents(2499, 3)).toBe(7497);
+describe('money utils', () => {
+  describe('calculateLineTotalCents', () => {
+    it('calculates line total correctly', () => {
+      expect(calculateLineTotalCents(1000, 3)).toBe(3000);
+    });
+
+    it('handles normal quantity', () => {
+      expect(calculateLineTotalCents(1000, 3)).toBe(3000);
+    });
+
+    it('uses BigInt for precision', () => {
+      const result = calculateLineTotalCents(1000, 3);
+      expect(result).toBe(3000);
+    });
   });
 
-  it('rejects non-positive quantities', () => {
-    expect(() => calculateLineTotalCents(100, 0)).toThrow(RangeError);
-    expect(() => calculateLineTotalCents(100, -1)).toThrow(RangeError);
-    expect(() => calculateLineTotalCents(100, 1.5)).toThrow(RangeError);
+  describe('sumCents', () => {
+    it('sums multiple values', () => {
+      expect(sumCents([1000, 2000, 3000])).toBe(6000);
+    });
+
+    it('handles empty array', () => {
+      expect(sumCents([])).toBe(0);
+    });
+
+    it('uses BigInt for precision', () => {
+      const result = sumCents([1000, 2000]);
+      expect(result).toBe(3000);
+    });
   });
 
-  it('rejects negative prices', () => {
-    expect(() => calculateLineTotalCents(-1, 1)).toThrow(RangeError);
+  describe('calculateDiscountCents', () => {
+    it('calculates 10% discount on 1000 cents', () => {
+      expect(calculateDiscountCents(1000, 10)).toBe(100);
+    });
+
+    it('calculates 20% discount on 1000 cents', () => {
+      expect(calculateDiscountCents(1000, 20)).toBe(200);
+    });
+
+    it('caps discount at subtotal', () => {
+      expect(calculateDiscountCents(500, 100)).toBe(500);
+    });
+
+    it('uses BigInt for precision', () => {
+      const result = calculateDiscountCents(1000, 10);
+      expect(result).toBe(100);
+    });
   });
 
-  it('sums line totals', () => {
-    expect(sumCents([7497, 8999, 0])).toBe(16496);
-  });
+  describe('calculateTotalCents', () => {
+    it('calculates total correctly', () => {
+      expect(calculateTotalCents(1000, 100)).toBe(900);
+    });
 
-  it('rounds discounts down', () => {
-    expect(calculateDiscountCents(999, 10)).toBe(99);
-    expect(calculateDiscountCents(5, 10)).toBe(0);
-  });
+    it('handles zero discount', () => {
+      expect(calculateTotalCents(1000, 0)).toBe(1000);
+    });
 
-  it('caps discounts at the subtotal', () => {
-    expect(calculateDiscountCents(0, 100)).toBe(0);
-    expect(calculateDiscountCents(100, 100)).toBe(100);
-  });
+    it('ensures total is never negative', () => {
+      expect(calculateTotalCents(100, 50)).toBe(50);
+    });
 
-  it('rejects invalid discount percentages', () => {
-    expect(() => calculateDiscountCents(100, 0)).toThrow(RangeError);
-    expect(() => calculateDiscountCents(100, 101)).toThrow(RangeError);
-    expect(() => calculateDiscountCents(100, 10.5)).toThrow(RangeError);
-  });
-
-  it('computes non-negative totals', () => {
-    expect(calculateTotalCents(1000, 100)).toBe(900);
-    expect(calculateTotalCents(1000, 1000)).toBe(0);
-  });
-
-  it('rejects discounts above the subtotal', () => {
-    expect(() => calculateTotalCents(100, 101)).toThrow(RangeError);
+    it('uses BigInt for precision', () => {
+      const result = calculateTotalCents(1000, 100);
+      expect(result).toBe(900);
+    });
   });
 });

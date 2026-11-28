@@ -6,6 +6,7 @@ import { validateEnv } from './config/validation';
 import { buildDataSourceOptions } from './database/data-source-options';
 import { CartsModule } from './modules/carts/carts.module';
 import { CheckoutModule } from './modules/checkout/checkout.module';
+import { AdminModule } from './modules/admin/admin.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdempotencyModule } from './modules/idempotency/idempotency.module';
 import { OrdersModule } from './modules/orders/orders.module';
@@ -35,6 +36,7 @@ import { RedisModule } from './modules/redis/redis.module';
     CartsModule,
     OrdersModule,
     IdempotencyModule,
+    AdminModule,
     CheckoutModule,
   ],
 })

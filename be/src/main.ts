@@ -1,6 +1,5 @@
 import 'reflect-metadata';
 import { Logger } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import { AppModule } from './app.module';
@@ -20,9 +19,8 @@ async function bootstrap(): Promise<void> {
 
   await configureApp(app);
 
-  const config = app.get(ConfigService);
-  const port = config.getOrThrow<number>('port');
-  const host = config.getOrThrow<string>('host');
+  const port = process.env.PORT ? Number(process.env.PORT) : 3000;
+  const host = process.env.HOST ?? '0.0.0.0';
 
   await app.listen({ port, host });
   logger.log(`API listening on http://${host}:${port}/api/v1`);
