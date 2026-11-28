@@ -5,7 +5,10 @@ import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, NestFastifyApplication } from '@nestjs/platform-fastify';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
+import { FastifyInstance } from 'fastify';
 import { AppModule } from './app.module';
+import { AllExceptionsFilter } from './common/filters/all-exceptions.filter';
+import { registerRequestIdHook } from './common/middleware/request-id.middleware';
 
 const DEFAULT_BODY_LIMIT_BYTES = 1_048_576;
 
@@ -27,6 +30,10 @@ async function bootstrap(): Promise<void> {
       transform: true,
     }),
   );
+  app.useGlobalFilters(new AllExceptionsFilter());
+
+  const fastify = app.getHttpAdapter().getInstance() as FastifyInstance;
+  registerRequestIdHook(fastify);
 
   const config = app.get(ConfigService);
   const corsOrigins = config.getOrThrow<string[]>('http.corsOrigins');
