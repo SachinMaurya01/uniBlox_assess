@@ -4,7 +4,12 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import configuration from './config/configuration';
 import { validateEnv } from './config/validation';
 import { buildDataSourceOptions } from './database/data-source-options';
+import { CartsModule } from './modules/carts/carts.module';
+import { CheckoutModule } from './modules/checkout/checkout.module';
 import { HealthModule } from './modules/health/health.module';
+import { IdempotencyModule } from './modules/idempotency/idempotency.module';
+import { OrdersModule } from './modules/orders/orders.module';
+import { ProductsModule } from './modules/products/products.module';
 import { RedisModule } from './modules/redis/redis.module';
 
 @Module({
@@ -26,6 +31,11 @@ import { RedisModule } from './modules/redis/redis.module';
     }),
     RedisModule,
     HealthModule,
+    ProductsModule,
+    CartsModule,
+    OrdersModule,
+    IdempotencyModule,
+    CheckoutModule,
   ],
 })
 export class AppModule {}
