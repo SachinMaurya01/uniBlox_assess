@@ -1,9 +1,9 @@
 import request from 'supertest';
 import { CartView } from '../../src/modules/carts/cart.view';
-import { Coupon, CouponStatus } from '../../src/modules/coupons/coupon.entity';
-import { Order } from '../../src/modules/orders/order.entity';
 import { OrderView } from '../../src/modules/orders/order.view';
-import { Product } from '../../src/modules/products/product.entity';
+import { Coupon, CouponStatus } from '../../src/database/entities/coupon.entity';
+import { Order } from '../../src/database/entities/order.entity';
+import { Product } from '../../src/database/entities/product.entity';
 import {
   addCartItem,
   checkout,

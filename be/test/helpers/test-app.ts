@@ -6,8 +6,8 @@ import { DataSource } from 'typeorm';
 import { AppModule } from '../../src/app.module';
 import { configureApp } from '../../src/app.setup';
 import { CartView } from '../../src/modules/carts/cart.view';
-import { Coupon, CouponStatus } from '../../src/modules/coupons/coupon.entity';
-import { Product } from '../../src/modules/products/product.entity';
+import { Coupon, CouponStatus } from '../../src/database/entities/coupon.entity';
+import { Product } from '../../src/database/entities/product.entity';
 
 export interface TestContext {
   app: NestFastifyApplication;

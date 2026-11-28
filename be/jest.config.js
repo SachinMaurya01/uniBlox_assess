@@ -4,7 +4,7 @@ module.exports = {
   testEnvironmentOptions: {
     customExportConditions: ['node', 'require', 'default'],
   },
-  roots: ['<rootDir>/src'],
+  roots: ['<rootDir>/src', '<rootDir>/test'],
   testRegex: '.*\\.spec\\.ts$',
   moduleFileExtensions: ['ts', 'js', 'json'],
   collectCoverageFrom: ['src/**/*.ts'],

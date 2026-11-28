@@ -1,5 +1,5 @@
-import { Order } from './order.entity';
-import { OrderItem } from './order-item.entity';
+import { Order } from '../../database/entities/order.entity';
+import { OrderItem } from '../../database/entities/order-item.entity';
 
 export interface OrderCouponView {
   id: string;

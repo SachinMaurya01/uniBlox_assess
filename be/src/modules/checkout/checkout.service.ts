@@ -12,14 +12,14 @@ import {
   sumCents,
 } from '../../common/utils/money';
 import { hashRequest } from '../../common/utils/request-hash';
-import { CartItem } from '../carts/cart-item.entity';
-import { Cart, CartStatus } from '../carts/cart.entity';
-import { Coupon, CouponStatus } from '../coupons/coupon.entity';
+import { CartItem } from '../../database/entities/cart-item.entity';
+import { Cart, CartStatus } from '../../database/entities/cart.entity';
+import { Coupon, CouponStatus } from '../../database/entities/coupon.entity';
 import { IdempotencyService } from '../idempotency/idempotency.service';
-import { Order, OrderStatus } from '../orders/order.entity';
-import { OrderItem } from '../orders/order-item.entity';
+import { Order, OrderStatus } from '../../database/entities/order.entity';
+import { OrderItem } from '../../database/entities/order-item.entity';
 import { toOrderView } from '../orders/order.view';
-import { Product } from '../products/product.entity';
+import { Product } from '../../database/entities/product.entity';
 import { RedisService } from '../redis/redis.service';
 import { CheckoutDto } from './checkout.dto';
 

@@ -4,7 +4,7 @@ import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource, EntityManager, QueryFailedError } from 'typeorm';
 import { DomainError } from '../../common/errors/domain.error';
 import { ErrorCode } from '../../common/errors/error-code';
-import { IdempotencyRecord, IdempotencyStatus } from './idempotency-record.entity';
+import { IdempotencyRecord, IdempotencyStatus } from '../../database/entities/idempotency-record.entity';
 
 export interface IdempotencyResult {
   replayed: boolean;

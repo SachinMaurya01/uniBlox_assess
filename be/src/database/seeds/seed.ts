@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import dataSource from '../data-source';
-import { Product } from '../../modules/products/product.entity';
+import { Product } from '../../database/entities/product.entity';
 
 const products: Pick<Product, 'name' | 'sku' | 'priceCents' | 'inventory'>[] = [
   { name: 'Wireless Mouse', sku: 'WM-001', priceCents: 2499, inventory: 100 },

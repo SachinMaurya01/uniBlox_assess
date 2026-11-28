@@ -2,9 +2,9 @@ import { HttpStatus } from '@nestjs/common';
 import { DomainError } from '../../common/errors/domain.error';
 import { ErrorCode } from '../../common/errors/error-code';
 import { calculateLineTotalCents, sumCents } from '../../common/utils/money';
-import { Product } from '../products/product.entity';
-import { CartItem } from './cart-item.entity';
-import { Cart } from './cart.entity';
+import { Product } from '../../database/entities/product.entity';
+import { CartItem } from '../../database/entities/cart-item.entity';
+import { Cart } from '../../database/entities/cart.entity';
 
 export interface CartItemView {
   id: string;

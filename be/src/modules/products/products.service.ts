@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import { DataSource } from 'typeorm';
-import { Product } from './product.entity';
+import { Product } from '../../database/entities/product.entity';
 
 export interface ProductView {
   id: string;
