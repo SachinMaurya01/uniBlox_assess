@@ -25,12 +25,13 @@
   "dependencies": {
     "@fastify/cors": "^11.4.3",
     "@fastify/helmet": "^13.2.0",
-    "@nestjs/common": "^12.6.3",
-    "@nestjs/config": "^12.1.1",
-    "@nestjs/core": "^12.6.3",
-    "@nestjs/platform-fastify": "^12.6.3",
-    "@nestjs/swagger": "^12.1.3",
-    "@nestjs/typeorm": "^12.0.3",
+    "@fastify/static": "^10.1.12",
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/config": "^4.0.4",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-fastify": "^11.2.12",
+    "@nestjs/swagger": "^11.4.8",
+    "@nestjs/typeorm": "^11.0.3",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "fastify": "^5.12.8",
@@ -43,9 +44,9 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@nestjs/cli": "^12.0.15",
-    "@nestjs/schematics": "^12.0.17",
-    "@nestjs/testing": "^12.6.3",
+    "@nestjs/cli": "^11.0.24",
+    "@nestjs/schematics": "^11.1.0",
+    "@nestjs/testing": "^11.2.12",
     "@types/jest": "^30.0.0",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
@@ -59,7 +60,7 @@
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
-    "typescript": "^6.0.3",
+    "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0"
   }
 }
